@@ -64,8 +64,14 @@ class Plugin implements PluginInterface
         $address = 'unknown';
 
         if (!empty($addresses)) {
-            $addresses = array_unique($addresses);
-            $address = implode('', $addresses);
+            // 确保addresses是数组，防止IPv6地址返回字符串导致的错误
+            if (is_array($addresses)) {
+                $addresses = array_unique($addresses);
+                $address = implode('', $addresses);
+            } else {
+                // 如果不是数组，直接使用返回值
+                $address = $addresses;
+            }
         }
 
         if ($comments instanceof Admin) {
